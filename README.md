@@ -182,12 +182,52 @@ Examples:
 - Input validation on all API endpoints
 - CORS configured for frontend access
 
+## Docker Deployment
+
+### Quick Start with Docker Compose
+
+The easiest way to run the application is using Docker Compose:
+
+1. Create a `.env` file in the root directory (optional, defaults will be used):
+```bash
+ENCRYPTION_KEY=your-secure-encryption-key-here
+```
+
+2. Start the backend service:
+```bash
+docker compose up -d
+```
+
+3. The backend will be available at `http://localhost:8000`
+
+4. To view logs:
+```bash
+docker compose logs -f backend
+```
+
+5. To stop the services:
+```bash
+docker compose down
+```
+
+The database (SQLite) and logs will be persisted in `backend/data/` and `backend/logs/` directories.
+
+### Manual Docker Build
+
+If you prefer to build the Docker image manually:
+
+```bash
+cd backend
+docker build -t etl-platform-backend .
+docker run -p 8000:8000 -v $(pwd)/data:/app/data -v $(pwd)/logs:/app/logs etl-platform-backend
+```
+
 ## Deployment
 
 ### Backend
 The backend can be deployed using:
+- Docker Compose (recommended for development)
 - Gunicorn/Uvicorn for production
-- Docker (optional docker-compose.yml provided)
 - Any cloud platform (AWS, GCP, Azure, etc.)
 
 ### Frontend

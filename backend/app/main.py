@@ -12,11 +12,18 @@ import traceback
 Base.metadata.create_all(bind=engine)
 
 # Configure logging
+import os
+from pathlib import Path
+
+# Ensure logs directory exists
+log_dir = Path('logs')
+log_dir.mkdir(exist_ok=True)
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('etl_platform.log'),
+        logging.FileHandler(log_dir / 'etl_platform.log'),
         logging.StreamHandler()
     ]
 )
