@@ -1,0 +1,133 @@
+.log-viewer {
+  padding: 2rem;
+}
+
+.log-viewer-content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.executions-list {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.executions-list h3 {
+  margin-bottom: 1rem;
+}
+
+.execution-item {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.execution-item:hover {
+  border-color: #3498db;
+  background-color: #f8f9fa;
+}
+
+.execution-item.selected {
+  border-color: #3498db;
+  background-color: #ebf5fb;
+}
+
+.execution-item.success {
+  border-left: 4px solid #27ae60;
+}
+
+.execution-item.failed {
+  border-left: 4px solid #e74c3c;
+}
+
+.execution-item.running {
+  border-left: 4px solid #f39c12;
+}
+
+.execution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.execution-id {
+  font-weight: 600;
+  color: #666;
+}
+
+.execution-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.log-details {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.log-meta {
+  margin-bottom: 1rem;
+}
+
+.log-meta p {
+  margin: 0.5rem 0;
+}
+
+.error-message {
+  color: #e74c3c;
+  background-color: #f8d7da;
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.log-content {
+  margin-top: 1rem;
+}
+
+.log-content h4 {
+  margin-bottom: 0.5rem;
+}
+
+.log-content pre {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #666;
+}
+
